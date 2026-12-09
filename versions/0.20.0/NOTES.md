@@ -1,0 +1,15 @@
+VOIPbuntu 0.20.0
+### Ligne OVHcloud
+
+- Téléphonie > Ligne : choix de l'opérateur, « OVHcloud : Trunk SIP », « OVHcloud : Ligne SIP » ou « Autre opérateur ». Pour le Trunk SIP, le serveur siptrunk.ovh.net est pré-rempli ; pour une Ligne SIP, le serveur indiqué dans l'espace client OVHcloud sert aussi de proxy sortant. L'identifiant peut être saisi 09 72 00 00 00, +33 9 72… ou 0033972000000 : il est toujours envoyé à OVHcloud sous la forme 0033…. La ligne s'enregistre toutes les 30 minutes, comme le recommande OVHcloud. Aucun identifiant n'est fourni d'office : tout se saisit en console, le mot de passe n'est jamais renvoyé.
+- Appels sortants : préfixe pour sortir facultatif, 0 ou 9 puis le numéro, comme sur un ancien standard. Le préfixe est retiré avant l'envoi à l'opérateur ; les numéros composés sans préfixe (annuaire, journal, numéros abrégés) restent acceptés, les urgences aussi avec le préfixe (0 puis 112), sans jamais masquer un numéro de poste. Les droits d'appel des postes s'appliquent de la même façon.
+- Appels entrants : inchangés et toujours configurés au même endroit (accueil, numéros directs vers un poste, un groupe ou une file, horaires, ligne de secours). Le numéro de la ligne transmis par OVHcloud au format 0033… est reconnu comme le numéro direct 09….
+- « Autres adresses de l'opérateur » (facultatif) : adresses ou réseaux d'où l'opérateur envoie aussi ses appels, ouverts dans le pare-feu et reconnus comme la ligne.
+- Bouton « Tester la ligne » : résolution du serveur, enregistrement (avec la cause d'un refus : identifiant ou mot de passe refusé, identifiant inconnu, pas de réponse), réponse du serveur et son délai, rappel des règles d'appel ; résultat dans Système > Tâches (`voipbuntu-pbx trunk-test`). Ligne de secours testée aussi.
+- La ligne de secours peut, elle aussi, être une ligne OVHcloud (chez un autre serveur que la ligne principale).
+
+### Ligne de la box fibre par une passerelle analogique
+
+- Nouveau type de ligne « Passerelle analogique (box fibre, HT813…) » : un boîtier FXO type Grandstream HT813 branché sur la prise téléphone de la box fibre s'enregistre auprès de l'appliance sous l'identifiant `operateur` (ou `operateur-secours`), avec un mot de passe de 12 caractères au moins choisi en console. La console affiche les valeurs à recopier dans le boîtier (serveur SIP, identifiant, renvoi des appels reçus vers VoIP, numérotation en une étape).
+- Appels sortants des postes composés sur la ligne de la box (préfixe de sortie, droits et urgences comme pour une ligne SIP) ; appels reçus sur la box à l'accueil, ou sur un poste, un groupe ou une file en déclarant le numéro de la box dans les numéros directs.
+- La passerelle peut servir de ligne principale ou de ligne de secours, par exemple Trunk SIP OVHcloud en principal et ligne de la box en secours. État « passerelle connectée » et test de la ligne (adresse de la passerelle, réponse). Rien n'est ouvert vers l'extérieur dans le pare-feu : la passerelle est sur le réseau des téléphones.
